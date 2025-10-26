@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "version": ">= 8.3.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "production-apk": {
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "GOOGLE_SERVICES_JSON_BASE64": "@google_services_json_base64"
+      }
+    }
+  }
+}

@@ -32,6 +32,11 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
+
+# Firebase service files and keystores
+**/GoogleService-Info.plist
+android/app/debug.keystore
 
 # typescript
 *.tsbuildinfo
