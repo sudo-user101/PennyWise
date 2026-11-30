@@ -1,0 +1,69 @@
+// Firestore security rules for PennyWise
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public products
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Allow querying users by email for passwordless login verification
+    // This is needed to check if a user has 2FA + allowWithoutPassword enabled
+    match /users/{userId} {
+      allow read: if true; // Allow reading user profiles to check 2FA settings during login
+    }
+
+    // Private queries & sessions
+    match /queries/{qid} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+    match /sessions/{sid} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    // Per-user chats
+    match /users/{uid}/chats/{chatId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid}/chats/{chatId}/messages/{messageId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Per-user wishlist (top-level)
+    match /wishlist/{entryId} {
+      allow read, create, update, delete: if request.auth != null &&
+        (
+          (request.resource.data.userId == request.auth.uid) ||
+          (resource.data.userId == request.auth.uid)
+        );
+    }
+
+    // Per-user wishlist (nested under users)
+    match /users/{uid}/wishlist/{entryId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Verification codes for 2FA (email-based authentication)
+    // Allow anyone to write (create/update) their verification code using their email as the document ID
+    // Allow anyone to read their own verification code (for verification)
+    // Codes expire after 10 minutes (enforced in application logic)
+    match /verificationCodes/{email} {
+      allow create, update: if true; // Anyone can request a code for any email
+      allow read: if true; // Anyone can verify their code (validation done in app)
+      allow delete: if request.auth != null; // Only authenticated users can delete codes
+    }
+
+    // Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

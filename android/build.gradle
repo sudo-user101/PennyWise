@@ -1,0 +1,35 @@
+// android/build.gradle — cleaned to avoid 'plugins{}'/'buildscript{}' mix.
+// Root stays lean; app module uses the plugins DSL.
+
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath("com.android.tools.build:gradle:8.8.2")
+    classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21")
+    classpath("com.google.gms:google-services:4.4.2")
+  }
+}
+
+def reactNativeAndroidDir = new File(
+  providers.exec {
+    workingDir(rootDir)
+    commandLine("node", "--print", "require.resolve('react-native/package.json')")
+  }.standardOutput.asText.get().trim(),
+  "../android"
+)
+
+allprojects {
+  repositories {
+    // All of React Native (binaries) is shipped from node_modules
+    maven { url(reactNativeAndroidDir) }
+    google()
+    mavenCentral()
+    maven { url 'https://www.jitpack.io' }
+  }
+}
+
+apply plugin: "expo-root-project"
+apply plugin: "com.facebook.react.rootproject"
