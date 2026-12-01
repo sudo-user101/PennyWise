@@ -2,9 +2,17 @@
 
 **A Richfield mobile app development project for South African students shopping for tech on a budget.**
 
-We designed PennyWise around a common shopping task: finding a phone or laptop within a rand budget without opening a stack of retailer tabs. The original school demo brought product discovery, account access and saved searches together in one Android app.
+We designed PennyWise around the challenge of finding a phone or laptop within a rand budget without opening a stack of retailer tabs. The original school demo brought product discovery, account access and saved searches together in one Android app.
 
-[Download the Android demo APK](https://github.com/sudo-user101/PennyWise/releases/tag/v1.0.0-offline)
+[Download the Android demo APK](https://github.com/sudo-user101/PennyWise/releases/tag/v1.0.1-offline)
+
+## The app running on Android
+
+These screenshots are from the v1.0.1 APK running on an Android 15 emulator. With networking disabled, the app launched in guest mode, opened the smartphone catalog, and returned two laptops for `laptop under R6 000` at R3,999 and R5,899.
+
+| Guest Home | Smartphone catalog | Search by budget |
+| --- | --- | --- |
+| <img src="docs/screenshots/current-home.png" width="230" alt="Guest Home with search and two product categories"> | <img src="docs/screenshots/current-smartphones.png" width="230" alt="Smartphone catalog with product photos and sample prices in rand"> | <img src="docs/screenshots/current-budget-search.png" width="230" alt="Offline search showing a HiMex laptop for R3,999 and an HP laptop for R5,899"> |
 
 ## School demo screenshots
 
@@ -42,7 +50,7 @@ The original cloud features are optional integrations. The demo uses saved catal
 
 ## Run from source
 
-**Stack:** React Native, Expo, JavaScript, React Navigation, Firebase and Flowise.
+Built with React Native, Expo, JavaScript and React Navigation, with optional Firebase and Flowise integrations.
 
 Install Node.js, Android Studio, the Android SDK for API 35, and the NDK selected by the Expo Android build. Start an Android emulator or connect a phone with USB debugging enabled.
 

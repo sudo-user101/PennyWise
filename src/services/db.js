@@ -1,5 +1,4 @@
-import { getFirestoreInstance } from '../utils/firebaseAccess';
-const db = getFirestoreInstance();
+import { db } from "../../firebase_config";
 
 export async function ensureUserDoc(uid, base = {}) {
   if (!db || !uid) return null; // allow guest mode

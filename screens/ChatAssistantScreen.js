@@ -15,7 +15,6 @@ import {
   Platform,
   Pressable,
   Linking,
-  SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
@@ -24,7 +23,7 @@ import {
 } from "react-native";
 import { Feather, Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useChat } from "../state/chatStore";
 import { flowiseEnabled, sendToFlowise } from "../src/services/flowise";
@@ -1586,6 +1585,7 @@ export default function ChatAssistantScreen({ navigation, route }) {
 
   return (
     <SafeAreaView
+      edges={["bottom", "left", "right"]}
       style={[styles.safe, { backgroundColor: containerBackground }]}
     >
       <Animated.View
