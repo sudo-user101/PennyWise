@@ -79,3 +79,7 @@ For native Firebase Analytics, put the optional Google Services file at `android
 To enable the original AI modes, set both `EXPO_PUBLIC_FLOWISE_SEARCH_URL` and `EXPO_PUBLIC_FLOWISE_CONVERSATION_URL` to your prediction endpoints and rebuild. Expo public environment variables ship with the app, so keep provider credentials on the server.
 
 </details>
+
+## License
+
+The source code is available under the [BSD Zero Clause License (0BSD)](LICENSE). Third-party images and trademarks remain subject to their respective owners’ terms.
