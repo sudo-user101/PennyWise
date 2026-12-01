@@ -20,6 +20,13 @@
 
 PennyWise began as my mobile app development project at Richfield. It brings phones and laptops into one catalog for South African students shopping on a budget. Shoppers can browse as guests, filter by brand or price, and open retailer links from the results.
 
+## How it works
+
+1. **Start as a guest.** Select **Get Started**, then browse **Smartphones** or **Laptops** or open the search field on Home.
+2. **Enter a product or budget.** Search for a brand like `Samsung` or enter a query like `laptop under R6 000`.
+3. **Compare matches.** PennyWise searches the catalog bundled with the app and displays matching products with sample prices in rand and retailer names.
+4. **Check the retailer.** Tap a product’s external-link icon to visit the retailer for current pricing and availability. Opening the retailer’s site requires internet access.
+
 ## My work
 
 | Area | Contribution |
