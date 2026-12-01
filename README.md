@@ -2,7 +2,7 @@
 
 **A Richfield mobile app development project for South African students shopping for tech on a budget.**
 
-We designed PennyWise around the challenge of finding a phone or laptop within a rand budget without opening a stack of retailer tabs. The original school demo brought product discovery, account access and saved searches together in one Android app.
+I worked on PennyWise for my Richfield mobile app development project. The app helps South African students find phones and laptops within a rand budget. The original school demo brought product discovery, account access and saved searches together in one Android app.
 
 [Download the Android demo APK](https://github.com/sudo-user101/PennyWise/releases/tag/v1.0.1-offline)
 
@@ -16,27 +16,23 @@ These screenshots are from the v1.0.1 APK running on an Android 15 emulator. Wit
 
 ## School demo screenshots
 
-These screenshots come from our original PennyWise project presentation. They show the interface we presented for the school project, including the account and conversation features from that version.
+These screenshots from the original school presentation show the account and conversation features in the first demo.
 
 | Home and product categories | Sign-up and guest entry | Search history |
 | --- | --- | --- |
 | <img src="docs/screenshots/school-demo-home.jpg" width="230" alt="PennyWise Home showing its search field, smartphone and laptop categories, and bottom navigation"> | <img src="docs/screenshots/school-demo-guest-entry.jpg" width="230" alt="PennyWise sign-up screen with a Continue as Guest option"> | <img src="docs/screenshots/school-demo-history.jpg" width="230" alt="PennyWise Search screen showing recent conversations and management controls"> |
 
-## What we built
+## App features
 
 - **Product discovery.** The Home screen groups phones and laptops and gives shoppers a single place to start searching.
-- **Guest and account paths.** The team designed a guest path for quick browsing and an account path for features such as saved wishlists and chat history.
+- **Guest and account paths.** Guests can browse quickly, and signed-in users can save wishlists and chat history when Firebase is configured.
 - **Two original AI modes.** Flowise powered a product-search mode for price and category queries and a conversation mode for shopping advice. Firebase handled authentication and account data.
 
 The UI uses consistent navigation, category imagery and a prominent guest option so shoppers can find their way around before deciding whether to register.
 
-## Team contributions
+## My work
 
-| Contributor | Work on the school project |
-| --- | --- |
-| **Siyanda** | Integrated Firebase and Flowise, wired up chat history and wishlist storage, and worked on navigation and testing. |
-| **Christelle** | Designed and built key screens, including onboarding, sign-up, Home and Search, with a focus on usability and visual consistency. |
-| **Katleho** | Worked on the database structure and chatbot search logic and contributed to the initial Figma design. |
+I integrated Firebase and Flowise, implemented storage for chat history and wishlists, and worked on app navigation and testing. I later restored the Android build, added offline catalog search, and verified the guest demo on an Android 15 emulator.
 
 ## Try the current demo
 
